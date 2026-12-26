@@ -34,7 +34,7 @@ Extract the ZIP, open a terminal in the extracted `simulation/anvil_sim` directo
 bash scripts/run_sim.sh
 ```
 
-You should see the ANVIL chassis, two red wheels, a dark circular ring with a white boundary, and a red practice block. Simulation starts unpaused.
+You should see the ANVIL chassis with a semi-transparent shell and visible electronics, two red wheels, a dark circular ring with a white boundary, and a red practice block. Simulation starts unpaused.
 
 If the mesh is missing, verify `models/anvil/meshes/chassis.stl` exists and launch using the script (it adds the model resource path). If graphics fail, check your GPU driver / Ogre2 rendering; the edge and IR substitutes require a rendering engine.
 
@@ -134,6 +134,26 @@ If the controller reports WAIT_OR_STALE_SENSOR, check sensor topic output and th
 The supplied STEP contains only the metal body, so motors, wheels, electronics, mass distribution, sensor poses, friction and motor behavior must be checked against the finished assembly. Wheel and skid friction are initial settings; no traction accuracy is claimed. The simulated camera brightness and virtual sensor ranges do not reproduce the optics or analog electronics of a QTR1A/MZ80/JS200XF. Use the model for strategy development first; measure the real robot before tuning speed or torque.
 
 This package was checked for valid geometry, triangle bounds, XML structure, local mesh references, topic consistency and strategy unit tests. Gazebo and ROS 2 are not installed in the execution environment used to build it, so live rendering, plugin loading, physics and ROS integration are not yet verified. Run the manual movement and topic checks before calling it operational.
+
+## Visible sensors and electronics
+
+The original metal STEP is retained; its Gazebo visual is 60% transparent for inspection. All added components are simplified colored visual geometry in `models/anvil/model.sdf`, not mechanically verified CAD or an electrical circuit model.
+
+| Component | Qty | Simulation representation |
+| --- | ---: | --- |
+| JS200XF front opponent sensor | 1 | Rectangular optical housing at the front CAD opening; narrow-beam range proxy |
+| MZ80 side opponent sensor | 2 | Yellow cylindrical housings at the side openings; horizontal range proxies aligned to the housing faces |
+| QTR1A edge sensor | 4 | Red boards at existing virtual edge sensor positions; downward camera proxies |
+| Titan 12 V DC gearmotor | 2 | Motor cans, gearheads and shafts |
+| IBT-4 H-bridge | 2 | Blue 48 × 44 mm boards with simplified heatsinks and terminals |
+| LiPower 3S 2200 mAh battery | 1 | Battery pack and XT60 visual |
+| Arduino Nano | 2 | PCB envelopes, headers and USB port; the second board may be a spare |
+| XL4015 buck converter | 1 | Red board, coil, terminals and capacitors |
+| Voltage tester, power switch, fuse holder | 1 each | Approximate colored visual envelopes |
+
+Only the front and side IR locations were aligned to the identified STEP apertures. The internal layout, component sizes, QTR board mounts and switch placement are provisional and require a real assembly fit check. The side optical axes use a horizontal approximation. The off-board charger and spare fuse assortment are not modeled.
+
+All seven ROS sensor topic names remain unchanged. The three IR positions were adjusted to match the new visible sensor faces. The original collision geometry, mass properties, joints, edge sensor poses and drive plugin are unchanged. A static mesh-ray intersection check confirmed that the lidar sample rays and downward camera center rays do not hit the original chassis at their new/existing poses; this does not establish real optical performance or runtime Gazebo sensor behavior.
 
 ## Next development steps
 
