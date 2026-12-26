@@ -28,19 +28,19 @@
     <sensor name="edge_front_left" type="camera">
       <pose>0.112 0.042 0.00135 0 1.57079632679 0</pose><topic>/anvil/edge/front_left</topic>
       <update_rate>30</update_rate><always_on>true</always_on><visualize>false</visualize>
-      <camera><horizontal_fov>1.15</horizontal_fov><image><width>8</width><height>8</height><format>R8G8B8</format></image><clip><near>0.0001</near><far>0.08</far></clip></camera>
+      <camera><horizontal_fov>1.15</horizontal_fov><image><width>8</width><height>8</height><format>R8G8B8</format></image><clip><near>0.0001</near><far>0.15</far></clip></camera>
       </sensor><sensor name="edge_front_right" type="camera">
       <pose>0.112 -0.042 0.00135 0 1.57079632679 0</pose><topic>/anvil/edge/front_right</topic>
       <update_rate>30</update_rate><always_on>true</always_on><visualize>false</visualize>
-      <camera><horizontal_fov>1.15</horizontal_fov><image><width>8</width><height>8</height><format>R8G8B8</format></image><clip><near>0.0001</near><far>0.08</far></clip></camera>
+      <camera><horizontal_fov>1.15</horizontal_fov><image><width>8</width><height>8</height><format>R8G8B8</format></image><clip><near>0.0001</near><far>0.15</far></clip></camera>
       </sensor><sensor name="edge_rear_left" type="camera">
       <pose>-0.034 0.044 0.00135 0 1.57079632679 0</pose><topic>/anvil/edge/rear_left</topic>
       <update_rate>30</update_rate><always_on>true</always_on><visualize>false</visualize>
-      <camera><horizontal_fov>1.15</horizontal_fov><image><width>8</width><height>8</height><format>R8G8B8</format></image><clip><near>0.0001</near><far>0.08</far></clip></camera>
+      <camera><horizontal_fov>1.15</horizontal_fov><image><width>8</width><height>8</height><format>R8G8B8</format></image><clip><near>0.0001</near><far>0.15</far></clip></camera>
       </sensor><sensor name="edge_rear_right" type="camera">
       <pose>-0.034 -0.044 0.00135 0 1.57079632679 0</pose><topic>/anvil/edge/rear_right</topic>
       <update_rate>30</update_rate><always_on>true</always_on><visualize>false</visualize>
-      <camera><horizontal_fov>1.15</horizontal_fov><image><width>8</width><height>8</height><format>R8G8B8</format></image><clip><near>0.0001</near><far>0.08</far></clip></camera>
+      <camera><horizontal_fov>1.15</horizontal_fov><image><width>8</width><height>8</height><format>R8G8B8</format></image><clip><near>0.0001</near><far>0.15</far></clip></camera>
       </sensor>
   </link>
   <link name="left_wheel">
