@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<sdf version="1.9"><model name="training_ring"><static>true</static><link name="ring">
+<collision name="solid"><pose>0 0 -0.01 0 0 0</pose><geometry><cylinder><radius>0.77</radius><length>0.02</length></cylinder></geometry><surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface></collision>
+<visual name="black_surface"><pose>0 0 -0.01 0 0 0</pose><geometry><cylinder><radius>0.77</radius><length>0.02</length></cylinder></geometry><material><ambient>0.025 0.025 0.025 1</ambient><diffuse>0.025 0.025 0.025 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+<visual name="white_edge"><pose>0 0 0.00025 0 0 0</pose><geometry><mesh><uri>model://training_ring/meshes/white_edge.stl</uri></mesh></geometry><material><ambient>0.94 0.94 0.94 1</ambient><diffuse>0.94 0.94 0.94 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0.7 0.7 0.7 1</emissive></material></visual>
+</link></model></sdf>

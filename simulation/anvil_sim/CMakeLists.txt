@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.8)
+project(anvil_sim)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY models worlds config launch DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/sumo_controller.py DESTINATION lib/${PROJECT_NAME})
+install(FILES scripts/strategy.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

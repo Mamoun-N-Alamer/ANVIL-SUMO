@@ -1,0 +1,29 @@
+{
+  "source": "sumo.zip/sumo/3d_step/metal.step",
+  "source_sha256": "40f18012e150e538e9bf102e2dafbaa4673125b5b1c04783e8aef764f2d0b91a",
+  "step_valid": true,
+  "step_solids": 1,
+  "mesh_triangles": 21920,
+  "mesh_bounds_m": [
+    [
+      -0.04287499999999993,
+      -0.09898389625411994,
+      0.001457614394160508
+    ],
+    [
+      0.1310990857357899,
+      0.09898514272055918,
+      0.08755685416259915
+    ]
+  ],
+  "cad_to_sim": "x=(CAD_y-42.875)/1000; y=-CAD_x/1000; z=CAD_z/1000+0.00145761439416",
+  "mount_axle_y_mm": 42.875,
+  "mount_axle_z_mm": 24.54238560583945,
+  "wheel_radius_m": 0.026,
+  "wheel_width_m": 0.03,
+  "wheel_center_separation_m": 0.141,
+  "assumed_total_mass_kg": 1.5,
+  "ring_diameter_m": 1.54,
+  "white_edge_width_m": 0.05,
+  "sensor_geometry": "virtual approximate locations; confirm with assembled CAD"
+}
