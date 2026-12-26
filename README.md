@@ -14,7 +14,7 @@ mechanical workshop files, the final purchasing list, documentation, and a start
 | `hardware/cad/dimensions/` | Original dimension and flat-pattern PDFs |
 | `hardware/bom/Final_Sumo_Purchase_List.xlsx` | Final bill of materials, including two Titan motors, 2200 mAh LiPo and XL4015 buck converter |
 | `docs/Guide.pdf` | Project and fabrication guide |
-| `docs/media/` | Original explanation video if included in your checkout |
+| `docs/media/` | Compressed playback copy of the original explanation video (same resolution, duration and audio; original retained in the supplied project ZIP) |
 | `simulation/anvil_sim/` | Fortress-compatible SDF, meshes, world, bridge, ROS 2 launch and controller |
  
 The final purchase list totals JD 266.40 (from the supplied spreadsheet; excludes any unlisted fabrication costs).
