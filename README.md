@@ -19,6 +19,8 @@ mechanical workshop files, the final purchasing list, documentation, and a start
 | `docs/media/` | Compressed playback copy of the original explanation video (same resolution, duration and audio; original retained in the supplied project ZIP) |
 | `simulation/anvil_sim/` | Fortress-compatible SDF, meshes, world, bridge, ROS 2 launch and controller |
 | `firmware/anvil_nano/` | Native Arduino C++ strategy and read-only sensor commissioning sketch |
+| `firmware/anvil_robot/` | Match firmware: LQR heading control, strategy, gyro and motor output (locked off by default) |
+| `control/lqr_heading.m` | LQR gain design for MATLAB or Octave |
 | `firmware/tests/` | Host C++ tests for the portable decision logic |
  
 The final purchase list totals JD 266.40 (from the supplied spreadsheet; excludes any unlisted fabrication costs).
@@ -113,6 +115,40 @@ The classic Nano has 32 KB flash and 2 KB SRAM. Use the Arduino IDE and the Ardu
 
 The diagnostic sketch never configures or drives motor pins, even after calibration. The startup flag does not prove sensor health. A real motor adapter requires verified IBT-4 control truth table, pin assignments, safe startup/stop hardware, current and power checks, a measured PWM-to-wheel-speed mapping and restrained commissioning. Do not use the simulated speeds as raw PWM. No automatic physical movement is enabled by this firmware.
 
+### Match firmware: `firmware/anvil_robot/`
+
+`brain.h` picks a drive voltage and heading target, `heading_lqr.h` turns the robot to it at 200 Hz
+using the gyro, and `anvil_robot.ino` handles the hardware. Motors stay off until `MOTORS_ENABLED = true`.
+
+Needs two parts that are not in the BOM: an MPU6050 gyro and a push button.
+
+| Pin | Connection |
+|---|---|
+| D9, D10 | Left IBT-4 IN1, IN2 |
+| D3, D11 | Right IBT-4 IN1, IN2 |
+| D2 / D4 / D7 | JS200XF front / MZ80 left / MZ80 right |
+| D8 | Start/stop button to GND |
+| A0 / A1 / A2 / A3 | QTR1A front-left / front-right / rear-left / rear-right |
+| A4, A5 | MPU6050 SDA, SCL |
+
+Add a 10 k resistor from each IBT-4 input to GND, so the motors stay off while the Nano boots.
+
+Commissioning order:
+
+1. Motors locked off: check every sensor in the Serial Monitor (115200) and set `EDGE_THRESHOLD`.
+2. Turn the robot left by hand: heading must increase. If not, set `GYRO_SIGN = -1`.
+3. Wheels off the ground, `MOTORS_ENABLED = true`, `MAX_DUTY = 60`: check directions, set `FLIP_LEFT` / `FLIP_RIGHT`.
+4. On the ring: raise `MAX_DUTY` in steps up to 250.
+5. Weigh the robot, update `m` in `control/lqr_heading.m`, run it and paste the new gains.
+
+Match simulator (runs the real `brain.h` and `heading_lqr.h` on a simplified robot and a passive block):
+
+```bash
+g++ -std=c++14 -O2 firmware/tests/match_sim.cpp -o /tmp/match_sim && /tmp/match_sim
+```
+
+The Gazebo controller still uses the original `strategy.py`; the new strategy is not ported to it yet.
+
 ### Test the portable logic on a PC
 
 ```bash
@@ -129,7 +165,7 @@ References: [Arduino Nano specifications](https://store.arduino.cc/products/ardu
 - Original STEP geometry tessellated in metres; CAD mounting hole positions used for virtual wheel axes.
 - Wheel dimensions from BOM. Separation, mass, collisions, friction, motor behavior and sensors are approximate.
 - Nine logic tests and file/reference checks pass. ROS 2 Humble, Fortress and a GPU rendering context are not available in the authoring environment, so live execution and the colcon build still require verification on your machine.
-- A native C++ strategy and motor-disabled diagnostic sketch are included for the Nano. No real motor output is implemented; the Arduino board build and bench tests remain pending.
+- A native C++ strategy and motor-disabled diagnostic sketch are included for the Nano. `firmware/anvil_robot/` adds motor output, locked off by default. Both sketches compile for the ATmega328P; bench tests remain pending.
 
 References: [Fortress differential drive](https://gazebosim.org/docs/fortress/moving_robot/), [Fortress sensors](https://gazebosim.org/docs/fortress/sensors/), [ROS/Gazebo compatibility](https://gazebosim.org/docs/harmonic/ros_installation/).
 
