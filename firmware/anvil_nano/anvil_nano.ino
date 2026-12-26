@@ -8,7 +8,8 @@
 const uint8_t IR_PIN[3] = {2, 4, 7};  // Front, left, right
 const uint8_t EDGE_PIN[4] = {A0, A1, A2, A3}; // FL, FR, RL, RR
 // Example only: verify each module's output polarity with the raw readings.
-const bool IR_ACTIVE_LOW[3] = {true, true, true};
+// JS200XF goes HIGH on detection; MZ80 goes LOW (open collector).
+const bool IR_ACTIVE_LOW[3] = {false, true, true};
 const uint16_t EDGE_THRESHOLD[4] = {500, 500, 500, 500};
 const bool EDGE_WHITE_IS_LOW[4] = {true, true, true, true};
 // Set true only after checking every sensor on actual black/white surfaces
@@ -29,10 +30,10 @@ static void printState(anvil::State s) {
 }
 
 void setup() {
-  // Do not connect unverified sensor outputs to the Nano. INPUT does not
-  // supply a pull-up; open-collector outputs require an appropriate, verified
-  // pull-up and signal voltage. The actual wiring is not yet finalized.
-  for (uint8_t i = 0; i < 3; ++i) pinMode(IR_PIN[i], INPUT);
+  // Do not connect unverified sensor outputs to the Nano.
+  pinMode(IR_PIN[0], INPUT);
+  pinMode(IR_PIN[1], INPUT_PULLUP);  // MZ80 output floats without a pull-up
+  pinMode(IR_PIN[2], INPUT_PULLUP);
   for (uint8_t i = 0; i < 4; ++i) pinMode(EDGE_PIN[i], INPUT);
   Serial.begin(115200);
   Serial.println(F("ANVIL Nano diagnostic | MOTOR OUTPUTS NOT IMPLEMENTED"));
